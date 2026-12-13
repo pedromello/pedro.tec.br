@@ -1,0 +1,23 @@
+---
+import ProjectCollection from '../../../layouts/ProjectCollection.astro';
+
+const projects = [
+  {
+    title: 'The Tabernacle',
+    category: 'Interactive 3D tour · Portuguese',
+    description: 'Walk through the courtyard, draw back the curtains and light the seven lamps. Step inside the Most Holy to see the Ark of the Covenant up close.',
+    href: '/project/bible-studies/tabernacle/',
+    cover: '/project/bible-studies/tabernacle/cover.webp',
+    alt: 'Two golden cherubs on the lid of the Ark of the Covenant',
+    action: 'Play now',
+  },
+];
+---
+
+<ProjectCollection
+  heading="Bible"
+  accent="Studies"
+  collection="Bible Studies"
+  description="Explore biblical places and objects through interactive 3D experiences. Visit the tabernacle on a phone, tablet or computer."
+  items={projects}
+/>

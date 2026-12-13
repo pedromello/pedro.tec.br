@@ -1,0 +1,22 @@
+---
+import ProjectCollection from '../../layouts/ProjectCollection.astro';
+
+const collections = [
+  {
+    title: 'Bible Studies',
+    category: 'Collection',
+    description: 'Explore places and objects from the Bible in 3D. Start with a walk through the tabernacle described in Exodus.',
+    href: '/project/bible-studies/',
+    cover: '/project/bible-studies/interior.webp',
+    alt: 'The golden lampstand, incense altar and table inside the tabernacle',
+    action: 'Explore collection',
+  },
+];
+---
+
+<ProjectCollection
+  heading="Personal"
+  accent="projects"
+  description="Explore Pedro Mello’s personal projects, including interactive 3D experiences you can play in your browser."
+  items={collections}
+/>
