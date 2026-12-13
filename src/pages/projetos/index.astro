@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const projects = [
+  {
+    title: 'O tabernáculo',
+    category: 'Experiência interativa em 3D',
+    description: 'Caminhe pelo pátio, abra as cortinas e explore o Santo e o Santíssimo. Acenda as sete lâmpadas do candelabro e veja a Arca do Pacto de perto.',
+    href: '/projetos/tabernaculo/',
+    cover: '/projetos/tabernaculo/capa.webp',
+    alt: 'A Arca do Pacto e os dois querubins dourados no Santíssimo',
+    action: 'Jogar agora',
+  },
+];
+---
+
+<BaseLayout
+  title="Projetos pessoais | Pedro Mello"
+  description="Projetos pessoais de Pedro Mello. Explore o tabernáculo em 3D no navegador pelo celular, tablet ou computador."
+  image={projects[0].cover}
+  imageAlt={projects[0].alt}
+  imageWidth={1600}
+  imageHeight={900}
+>
+  <section class="container projects" lang="pt-BR" aria-labelledby="project-title">
+    <nav class="breadcrumbs" aria-label="Navegação">
+      <a href="/">Início</a><span aria-hidden="true">/</span><span>Projetos</span>
+    </nav>
+    <h1 id="project-title">Projetos <span>pessoais</span></h1>
+    {projects.map((project) => (
+      <article class="featured-post">
+        <a href={project.href} aria-hidden="true" tabindex="-1">
+          <img src={project.cover} alt={project.alt} width="1600" height="900" />
+        </a>
+        <div class="featured-copy">
+          <div class="post-meta"><span class="post-category">{project.category}</span></div>
+          <h2>{project.title}</h2>
+          <p>{project.description}</p>
+          <a class="button" data-analytics="personal_project_open" href={project.href}>
+            {project.action}<span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </article>
+    ))}
+  </section>
+</BaseLayout>
+
+<style>
+  .projects { padding-block: clamp(32px, 5vw, 72px) clamp(56px, 8vw, 108px); }
+  h1 {
+    margin: 0 0 clamp(28px, 4vw, 52px);
+    font: 500 clamp(2.45rem, 7vw, 6.25rem)/1.02 var(--display);
+    letter-spacing: -.055em;
+  }
+  h1 span { color: var(--blue-bright); }
+  .featured-post + .featured-post { margin-top: 32px; }
+  .featured-post img { object-position: 85% 50%; }
+  .featured-copy .button { align-self: flex-start; }
+  @media (max-width: 560px) {
+    .featured-copy .button { align-self: stretch; }
+  }
+</style>
