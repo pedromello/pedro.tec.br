@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>A Arca de Noé · Gênesis 6 e 7</title>
+<meta name="description" content="Acompanhe duas zebras pela rampa e explore os três andares da Arca de Noé em uma visita 3D no celular, tablet ou computador.">
+<meta name="theme-color" content="#140e0b">
+<link rel="canonical" href="https://pedro.tec.br/project/bible-studies/noahs-ark/">
+<link rel="icon" href="/favicon-32x32.png">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:type" content="website">
+<meta property="og:title" content="A Arca de Noé em 3D | Pedro Mello">
+<meta property="og:description" content="Acompanhe duas zebras pela rampa e explore os três andares da Arca de Noé em uma visita 3D no celular, tablet ou computador.">
+<meta property="og:url" content="https://pedro.tec.br/project/bible-studies/noahs-ark/">
+<meta property="og:image" content="https://pedro.tec.br/project/bible-studies/noahs-ark/cover.webp">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" media="(max-aspect-ratio:1/1)" href="./retrato.webp" as="image" fetchpriority="high">
+<link rel="preload" media="(min-aspect-ratio:1/1)" href="./cover.webp" as="image" fetchpriority="high">
+<style>
+*{box-sizing:border-box}body{margin:0;overflow:hidden;background:#191812;color:#fff9eb;user-select:none;font:14px 'Segoe UI',sans-serif}
+canvas,.veil{position:fixed;inset:0;display:block}.veil{pointer-events:none;background:linear-gradient(#180e047a,transparent 20%,transparent 73%,#180d04a6),radial-gradient(ellipse at center,transparent 49%,#21140433);transition:opacity .6s}
+canvas{cursor:grab;touch-action:none}canvas:active{cursor:grabbing}
+header,footer,#cue{position:fixed;display:flex;align-items:center;transition:opacity .45s;pointer-events:none}
+header,footer{left:3%;right:3%;justify-content:space-between}
+header{top:4.5%}footer{bottom:4%}
+button{border:none;cursor:pointer;color:inherit;font:inherit;display:inline-flex;align-items:center;justify-content:center;gap:10px;background:none;pointer-events:auto;transition:background .25s,border-color .25s}
+button:focus-visible,a:focus-visible{outline:2px solid #cd9d51;outline-offset:4px}
+svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.brand{display:flex;align-items:center;gap:15px;text-shadow:0 2px 9px #18120b88}
+.brand svg{width:55px;height:49px;color:#f3d39b;stroke-width:1.4;filter:drop-shadow(0 1px 3px #281704)}
+h1{margin:3px 0 0;font:normal clamp(25px,2.35vw,37px)/1 Georgia,serif;letter-spacing:-.035em}
+small{font-size:10px;letter-spacing:.24em;text-transform:uppercase;font-weight:600;color:#f6d7a5}
+nav,.row{display:flex;align-items:center;gap:10px}
+.glass{background:#201b14a8;backdrop-filter:blur(14px);box-shadow:0 3px 12px #150d0412,inset 0 0 0 1px #fff4d959;border-radius:28px;height:42px;padding:0 19px;font-size:13px;font-weight:500}
+.glass:hover{background:#332819ef}.circle{width:42px;padding:0}
+footer{font-size:13px;text-shadow:0 1px 6px #120900}
+footer .row{gap:23px}footer button{padding:0}footer button:hover{color:#ffda97}
+kbd{font:600 12px 'Segoe UI',sans-serif;display:inline-grid;place-items:center;min-width:24px;height:24px;border:1px solid #fff8e594;background:#281d1042;border-radius:5px;padding:0 5px}
+#pin{gap:9px;font-size:14px;font-weight:500}#pin svg{color:#f4d7a6}
+#cue{bottom:10%;left:50%;transform:translateX(-50%);flex-direction:column}
+#play{height:49px;padding:0 24px;border-radius:40px;background:#f8ecd3;color:#2d2114;font-weight:600;font-size:14px;box-shadow:0 4px 25px #1910063d}
+#play:hover{background:#fff9eb}
+#mouse{width:18px;height:21px}
+#orbitcue{display:none;text-shadow:0 1px 4px #000;font-size:14px}
+.orbit #orbitcue{display:block}.orbit #play,.walking #play{display:none}
+.idle.locked header,.idle.locked footer,.idle.locked .veil{opacity:0}
+.idle.locked button{pointer-events:none}
+#dot{position:fixed;left:50%;top:50%;width:4px;height:4px;transform:translate(-50%,-50%);border-radius:50%;background:#fffaefcc;box-shadow:0 1px 3px #251800;pointer-events:none;display:none}.locked #dot{display:block}
+pre{position:fixed;inset:0;margin:0;display:grid;place-items:center;background:#201c15;font:20px Georgia;white-space:pre-wrap;padding:10%;z-index:9}
+[hidden]{display:none!important}
+dialog{border:1px solid #dfcba8;width:min(590px,92vw);max-height:85vh;border-radius:21px;background:#fbf6e9;color:#31291f;box-shadow:0 25px 100px #1b110c80;padding:0;user-select:text}
+dialog::backdrop{background:#180f087d;backdrop-filter:blur(6px)}
+article{padding:34px 39px 38px}
+h2{font:normal 31px Georgia,serif;letter-spacing:-.03em;margin:9px 0 22px}
+h3{font:normal 22px Georgia,serif;letter-spacing:-.025em;margin:22px 0 9px}
+dialog small{color:#926126}
+dialog p,dialog li{font-size:15px;line-height:1.56;margin:0 0 12px;color:#514638}
+dialog button{position:absolute;top:19px;right:20px;width:33px;height:33px;font-size:23px;background:#ece3d3;border-radius:50%}
+.links{display:grid;grid-template-columns:1fr;gap:9px}.links a{color:#604424;text-underline-offset:3px}
+.links small{display:inline-block;min-width:63px;letter-spacing:.12em}
+dl{display:grid;grid-template-columns:auto 1fr;gap:14px;border-top:1px solid #d5c7ae;padding-top:18px}
+dt{font-weight:600}dd{margin:0;color:#514638}
+@media(max-width:760px){.brand svg,#info span,#pin,footer button span{display:none}footer{justify-content:center}#info{padding:0;width:42px}article{padding:26px}.brand{gap:5px}}
+:root{--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--ouro:#f5d9a0;--claro:#fff5e1}
+html,body{height:100%;overscroll-behavior:none;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;-webkit-touch-callout:none}
+button,a,select{touch-action:manipulation}button svg{pointer-events:none}
+#inicio,#toque,#guiaToque,.tatil header,.tatil footer,.tatil #cue,.tatil #guiaTeclas{display:none}
+#msg{font-size:16px;max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere}
+.tatil #msg{display:none}
+.tatil:not(.walking):not(.orbit) #inicio{display:flex}
+#inicio{position:fixed;z-index:5;inset:0;align-items:center;isolation:isolate;overflow:auto;padding:var(--st) var(--sr) var(--sb) max(7vw,calc(var(--sl) + 22px));background:#140e0b;color:var(--claro);font-family:system-ui,sans-serif}
+#inicio:before,#inicio:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1}
+#inicio:before{background:url(./cover.webp) no-repeat 68% 50%/cover}
+#inicio:after{background:linear-gradient(90deg,#100a08fa,#150d08cb 23%,#170e0652 54%,transparent 78%),linear-gradient(0deg,#180e09bf,transparent 42%,#13090544)}
+#chamada{max-width:100%;width:max-content}
+#livro{display:flex;align-items:center;gap:14px;letter-spacing:.27em;font-size:12px;font-weight:600;text-transform:uppercase;color:var(--ouro)}
+#livro svg{width:62px;height:20px;stroke-width:1.1}
+#chamada h2{font:normal clamp(44px,6.3vw,104px)/1.07 Georgia,'Times New Roman',serif;letter-spacing:-.047em;margin:.33em 0 .56em;text-shadow:0 2px 17px #0003}
+#jogar{display:flex;gap:17px;text-align:left;justify-content:flex-start;min-width:262px;color:#302012;padding:14px 24px 14px 16px;background:linear-gradient(116deg,#fff0cf,#e8be78);border:1px solid #ffdf9e;border-radius:12px;box-shadow:0 5px 24px #10060055}
+#jogar:active{transform:scale(.98)}
+#jogar svg{width:42px;height:42px;border-radius:50%;background:#382417;color:#fee6b4;padding:10px}
+#jogar strong,#jogar em{display:block;font:650 19px/1.25 system-ui;letter-spacing:-.03em}
+#jogar em{font:500 13px/1.5 system-ui;color:#513516;margin-top:2px;letter-spacing:normal}
+#observar{display:flex;gap:10px;margin-top:11px;padding:11px 7px;color:#f8ebd6;font:500 15px system-ui}
+#observar svg{width:20px;height:20px}
+#fase{position:absolute;bottom:calc(var(--sb) + 3vh);max-width:85vw;font:500 13px/1.3 system-ui;color:#f4e4c8}
+@media(max-aspect-ratio:1/1){
+ #inicio{align-items:flex-end;justify-content:center;padding:var(--st) max(12px,var(--sr)) calc(9vh + var(--sb)) max(12px,var(--sl))}
+ #inicio:before{bottom:30%;background-image:url(./retrato.webp);background-position:55% 45%}
+ #inicio:after{background:linear-gradient(0deg,#130c08 30%,#190e09f5 36%,#1a0d0644 55%,#1c0f0605 78%,#180f0a55)}
+ #chamada{display:flex;flex-direction:column;align-items:center}
+ #chamada h2{font-size:clamp(38px,11.2vw,79px);margin:.39em 0 .57em}
+ #livro{font-size:11px;gap:10px}
+ #livro svg{width:51px}#livro:after{content:"";width:43px;height:1px;background:var(--ouro)}
+ #jogar{min-width:0;justify-content:center;width:min(83vw,325px);gap:13px;padding:13px 10px}
+ #observar{margin-top:8px}
+}
+@media(max-height:650px) and (orientation:portrait){
+ #inicio:before{bottom:36%;background-position:55% 60%}
+ #inicio{padding-bottom:calc(6vh + var(--sb))}
+ #chamada h2{margin:.29em 0 .44em}
+ #fase{bottom:calc(2vh + var(--sb))}
+}
+@media(max-height:530px) and (orientation:landscape){
+ #inicio{padding-bottom:calc(var(--sb) + 12px)}
+ #chamada h2{font-size:clamp(34px,6.1vw,54px);margin:.21em 0 .4em}
+ #observar{margin-top:5px;font-size:14px;padding:9px}
+ #jogar{min-width:219px;gap:12px;padding:9px 14px}
+ #jogar strong{font-size:16px}#jogar em{font-size:12px;margin:0}
+ #jogar svg{width:36px;height:36px}
+ #fase{font-size:11px;bottom:calc(6px + var(--sb))}
+}
+.tatil.walking #toque,.tatil.orbit #toque,.tatil #guiaToque{display:block}
+#toque{position:fixed;inset:0;pointer-events:none;--diam:clamp(108px,18vmin,144px);color:var(--claro)}
+#toque button,#joystick{pointer-events:auto;touch-action:none}
+#opcoes,#voltar,#local,#dica{position:absolute;font:550 14px/1.3 system-ui;background:#20170eb8;border:1px solid #ffedcd61;border-radius:26px;box-shadow:0 2px 12px #210f0530}
+#opcoes{top:calc(14px + var(--st));right:calc(16px + var(--sr));width:46px;height:46px}
+#opcoes svg{width:24px;height:24px}
+#local{top:calc(16px + var(--st));left:calc(16px + var(--sl));padding:10px 15px;transition:opacity .4s}
+.idle #local{opacity:0}
+#joystick{position:absolute;bottom:calc(clamp(23px,7vmin,58px) + var(--sb));left:calc(clamp(22px,7vmin,57px) + var(--sl));width:var(--diam);height:var(--diam);border-radius:50%;border:1.5px solid #fff9deaa;box-shadow:inset 0 0 24px #190f094a,0 2px 8px #1d0c0038;background:#29190c62}
+#joystick svg{width:100%;height:100%;color:#fff6dcda;stroke-width:2.4}
+#alavanca{position:absolute;top:29%;left:29%;width:42%;height:42%;border-radius:50%;border:1.5px solid #fff9ec;box-shadow:0 2px 7px #1b130d55,inset 0 1px 8px #fff5e08c;background:#ffefced1;pointer-events:none;will-change:transform}
+#joystick.andando svg{position:relative;z-index:1;filter:drop-shadow(0 1px 2px #291502);pointer-events:none}
+#joystick.andando{background:#2114058c}#joystick.correndo{border-color:#ffcf7a;box-shadow:0 0 10px 2px #ffce778c}
+#voltar{display:none;left:50%;bottom:calc(18px + var(--sb));transform:translateX(-50%);white-space:nowrap;min-height:45px;padding:10px 20px}
+.orbit #voltar{display:flex}.orbit #joystick{display:none}
+#dica{top:calc(17px + var(--st));left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 150px - var(--sl) - var(--sr));border-radius:18px;padding:9px 15px;font:500 13px/1.43 system-ui;text-align:center;transition:opacity .4s}
+#dica.oculta,#toque:has(#dica:not(.oculta)) #local{opacity:0}
+.tatil dialog{width:min(440px,94vw);max-height:calc(100dvh - 24px - var(--sb) - var(--st));overscroll-behavior:contain;touch-action:pan-y}
+.tatil article{padding:26px 22px 22px}
+.tatil dialog article>button:first-child{width:44px;height:44px;right:12px;top:12px}
+.tatil dialog h2{font-size:28px;margin:12px 0 15px}.tatil dialog dl{grid-template-columns:1fr;gap:4px}
+.tatil dd{margin-bottom:10px;line-height:1.4}
+#acoes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#acoes button,#atalhos{position:static;border-radius:11px;width:100%;min-height:47px;height:auto;background:#ece3d3;font:600 14px/1.3 system-ui;color:#382917;padding:9px 6px}
+#acoes button:disabled{opacity:.49}
+#acoes button:active{background:#dec8a7}
+#acoes #continuar,#atalhos{grid-column:1/-1}
+#acoes #continuar{background:#382718;color:#fff3df;font-size:16px}
+#atalhos{border:1px solid #cbbca4;font-size:16px;background:transparent;padding-left:12px}
+@media(max-height:500px) and (orientation:landscape){
+ .tatil #menu{width:min(600px,94vw)}
+ #menu article{padding:18px 23px}
+ #menu h2{font-size:23px;margin:4px 0 9px}
+ #acoes{grid-template-columns:repeat(3,1fr)}
+ #acoes #continuar{grid-column:1}#atalhos{grid-column:2/-1}
+ #acoes button,#atalhos{min-height:44px}
+}
+
+</style></head>
+<body><canvas aria-label="Visita em primeira pessoa à Arca de Noé"></canvas><div class="veil"></div>
+<header>
+<div class="brand">
+<svg viewBox="0 0 61 52" aria-hidden="true"><path d="M5 25 28 17l28 7v15l-28 7-23-6zM28 17v29M5 28l23-7 28 6M5 31l23-6 28 5M5 35l23-6 28 4M5 38l23-5 28 3M28 37l28 2M28 41l13-3M14 21a15 15 0 0 1 29 0M28 2v4M18 4l2 4M10 9l4 3M5 17l5 1M38 4l-2 4M46 9l-4 3M51 17l-5 1"/></svg>
+<div><small>Gênesis 6 e 7</small><h1>A Arca de Noé</h1></div></div>
+<nav><button id="info" class="glass" title="Sobre a reconstrução"><svg viewBox="0 0 24 24"><path d="M12 6C8 3 4 4 2 4v15c4-1 7-1 10 1 3-2 6-2 10-1V4c-3-.5-7-.5-10 2v14"/></svg><span>Sobre a reconstrução</span></button>
+<button id="keys" title="Controles e percurso (H)" aria-label="Controles e percurso" class="glass circle"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h.3M10 9h.3M14 9h.3M18 9h.3M6 12h.3M10 12h.3M14 12h.3M18 12h.3M8 15.5h8"/></svg></button></nav>
+</header>
+<div id="cue"><button id="play"><svg id="mouse" viewBox="0 0 20 24"><rect x="3" y="1.3" width="14" height="21.4" rx="7"/><path d="M10 6v4"/></svg>Clique para caminhar</button><span id="orbitcue">Arraste para girar · Use a roda para aproximar</span></div>
+<footer><div id="pin" class="row"><svg viewBox="0 0 24 24"><path d="M12 22C7 16 4 12.7 4 9a8 8 0 1 1 16 0c0 3.7-3 7-8 13Z"/><circle cx="12" cy="9" r="2.6"/></svg><span id="place">Vale</span></div>
+<div class="row"><button id="view"><kbd>V</kbd><span id="mode">Órbita externa</span></button><button id="restart"><kbd>R</kbd><span>Reiniciar</span></button></div></footer>
+<div id="dot"></div>
+<dialog id="ajuda"><article><button aria-label="Fechar">×</button><small>Guia de visita</small><h2>Controles e percurso</h2>
+<dl id="guiaToque"><dt>Andar</dt><dd>Arraste o controle à esquerda. Empurre além da borda para acelerar e solte para parar.</dd><dt>Olhar</dt><dd>Arraste no lado direito. Você pode andar e olhar ao mesmo tempo.</dd><dt>Ver por fora</dt><dd>Abra o menu no canto superior direito e escolha Vista externa. Arraste para girar. Afaste dois dedos para aproximar.</dd><dt>Escolher um local</dt><dd>Use “Ir para…” no menu. O embarque pausa enquanto o menu ou a vista externa estiver aberto.</dd></dl>
+<dl id="guiaTeclas"><dt>W A S D ou setas</dt><dd>Caminhar. Segure Shift para acelerar.</dd><dt>Mouse</dt><dd>Clique na cena e mova o mouse para olhar. Você também pode arrastar.</dd>
+<dt>V</dt><dd>Entrar na órbita externa ou voltar ao ponto anterior. O embarque fica em pausa durante a órbita. Arraste para girar e use a roda para ajustar a distância.</dd>
+<dt>Esc</dt><dd>Liberar o cursor ou fechar o painel.</dd><dt>H</dt><dd>Mostrar este guia.</dd><dt>B</dt><dd>Voltar alguns passos se ficar preso.</dd><dt>R</dt><dd>Reiniciar a visita e o embarque.</dd></dl>
+<h3>Onde ficam as rampas?</h3><p>Siga as zebras até a porta do segundo andar. No centro da arca, vire à direita para subir ou à esquerda para descer. Para voltar ao vale, refaça o caminho pelo mesmo lugar.</p>
+<p>As zebras ficam perto dos cochos, em frente à porta, do outro lado do corredor central.</p></article></dialog>
+<dialog id="sobre"><article><button aria-label="Fechar">×</button><small>Gênesis 6 e 7</small><h2>Sobre a reconstrução</h2>
+<h3>O que Gênesis diz</h3><p>A arca mede 300 × 50 × 30 côvados. O relato menciona madeira resinosa, betume nas duas faces, três andares com compartimentos, uma porta lateral, uma abertura para luz um côvado abaixo do teto e alimento para todos.</p>
+<p>Noé, sua esposa, Sem, Cã, Jafé e as esposas dos três filhos são os oito adultos da cena. Os animais chegam de dois em dois. A visita acompanha o embarque antes da chuva e do fechamento da porta por Jeová.</p>
+<p>A cena mostra uma amostra. Gênesis 7:2, 3 menciona dois de cada tipo impuro, sete de cada tipo puro e sete de cada criatura voadora. Para os dois últimos grupos, as notas também admitem sete pares.</p>
+<h3>O que as publicações sugerem</h3><p>O formato de caixa, os apoios de madeira, a ventilação pelos quatro lados e a cobertura de duas águas seguem as explicações de <i>Estudo Perspicaz</i> e <i>Imite a Sua Fé</i>. A forma da abertura é incerta. Uma nota de Gênesis 6:16 também considera a possibilidade de o termo hebraico se referir a um teto inclinado.</p>
+<h3>Escolhas desta visita</h3><p>Com 0,445 m por côvado, o volume externo mede 133,50 × 22,25 × 13,35 m até a cumeeira. O teto sobe um côvado no centro. A faixa de luz sob o beiral tem um côvado de altura.</p>
+<p>A porta central dá acesso ao segundo andar. A rampa tem 42 côvados de projeção horizontal, 11 de largura e 10,5 de elevação. As duas rampas internas têm 38 côvados de projeção e 6 de largura, com desnível de 10.</p>
+<p>São interpretações a posição da porta, as rampas, o arranjo das baias e dos depósitos, os gestos, a aparência das pessoas, a iluminação e a paisagem. O vale não representa um local identificado.</p>
+<h3>Fontes no jw.org</h3><div class="links"><a href="https://www.jw.org/pt/biblioteca/biblia/biblia-de-estudo/livros/G%C3%AAnesis/6/" target="_blank" rel="noopener"><small>REF-01</small> Gênesis 6:14-22 ↗</a><a href="https://www.jw.org/pt/biblioteca/biblia/biblia-de-estudo/livros/G%C3%AAnesis/7/" target="_blank" rel="noopener"><small>REF-02</small> Gênesis 7:1-16 e notas ↗</a><a href="https://www.jw.org/pt/biblioteca/livros/Estudo-Perspicaz-das-Escrituras/Arca/" target="_blank" rel="noopener"><small>REF-03</small> Arca, item 1 ↗</a><a href="https://www.jw.org/pt/biblioteca/livros/Estudo-Perspicaz-das-Escrituras/Arquitetura/" target="_blank" rel="noopener"><small>REF-03</small> Arquitetura ↗</a><a href="https://www.jw.org/pt/ensinos-biblicos/perguntas/historia-diluvio-arca-noe/" target="_blank" rel="noopener"><small>REF-04</small> Como era a arca de Noé? ↗</a><a href="https://www.jw.org/pt/biblioteca/livros/verdadeira-fe/registro-biblico-de-noe/" target="_blank" rel="noopener"><small>REF-05</small> Imite a Sua Fé, cap. 2 ↗</a><a href="https://www.jw.org/pt/biblioteca/livros/historias-biblicas/1/arca-de-noe/" target="_blank" rel="noopener"><small>REF-06</small> Noé constrói uma arca ↗</a><a href="https://www.jw.org/pt/biblioteca/livros/aprenda-historias-biblia/2/arca-de-noe/" target="_blank" rel="noopener"><small>REF-06</small> A arca de Noé ↗</a></div></article></dialog>
+<pre id="msg">Preparando o vale…</pre>
+<main id="inicio" aria-labelledby="nomeVisita">
+ <div id="chamada">
+  <div id="livro"><svg viewBox="0 0 66 20" aria-hidden="true"><path d="M0 10h33m-4 0 7-7 7 7-7 7-7-7Zm11 0 8-8 8 8-8 8-8-8Zm12 0 6-6 6 6-6 6Z"/></svg>Gênesis 6 e 7</div>
+  <h2 id="nomeVisita">A Arca de Noé</h2>
+  <button id="jogar"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4.7 20 12 7 19.3Z"/></svg><span><strong>Modo interativo</strong><em id="convite">Toque para caminhar</em></span></button>
+  <button id="observar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12Q12-3 22 12 12 27 2 12Z"/><circle cx="12" cy="12" r="3.4"/></svg>Ver a arca por fora <span aria-hidden="true">›</span></button>
+ </div>
+ <div id="fase" role="status">Preparando o vale…</div>
+</main>
+<div id="toque">
+ <div id="local">Vale</div><div id="dica" class="oculta"></div>
+ <button id="opcoes" aria-label="Abrir menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+ <div id="joystick" role="group" aria-label="Direção da caminhada">
+  <svg viewBox="0 0 100 100" aria-hidden="true"><path d="m44 14 6-5 6 5M44 86l6 5 6-5M14 44l-5 6 5 6M86 44l5 6-5 6"/></svg><div id="alavanca"></div>
+ </div>
+ <button id="voltar">Voltar à caminhada</button>
+</div>
+<dialog id="menu" aria-labelledby="menuTitulo"><article>
+ <button aria-label="Fechar">×</button><small>Menu da visita</small><h2 id="menuTitulo">A Arca de Noé</h2>
+ <div id="acoes">
+  <button id="continuar">Voltar ao jogo</button>
+  <select id="atalhos" aria-label="Ir para"><option value="">Ir para…</option><option value="portal">Entrada da arca</option><option value="meio">Segundo andar</option><option value="inferior">Andar inferior</option><option value="superior">Terceiro andar</option><option value="cochos">Zebras após a entrada</option></select>
+  <button id="mudar">Vista externa</button><button id="recuar">Voltar alguns passos</button>
+  <button id="como">Como jogar</button><button id="fontes">Sobre a reconstrução</button>
+  <button id="reiniciar">Reiniciar visita</button><button id="capa">Tela inicial</button>
+ </div>
+</article></dialog>
+<script>
+{
+ const byId=id=>document.getElementById(id)
+ if(matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0&&(!matchMedia('(hover:hover)').matches||matchMedia('(any-pointer:coarse)').matches))document.body.classList.add('tatil')
+ function start(mode){
+  if(window.startVisit)window.startVisit(mode)
+  else{
+   window.queuedVisit=mode
+   byId('convite').textContent=mode==='andar'?'A visita vai começar…':'Preparando a vista…'
+  }
+ }
+ byId('jogar').onclick=()=>start('andar')
+ byId('observar').onclick=()=>start('orbita')
+ window.addEventListener('error',e=>{
+  if(!window.ready&&e.target?.id==='tour'){
+   byId('fase').textContent=byId('msg').textContent='Falha ao baixar a visita. Recarregue a página.'
+  }
+ },true)
+}
+</script>
+
+<script id="tour" src="./tour.js?v=e8ab11779b" defer></script></body></html>
